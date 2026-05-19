@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>廠商聯絡資訊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f8f2e6;
+    --accent: #8b4513;
+    --accent-light: #c8956c;
+    --gold: #c9a84c;
+    --rule: #ddd0b8;
+    --tag-bg: #ede6d8;
+    --recycle-ink: #2d5a3d;
+    --recycle-bg: #edf5f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    min-height: 100vh;
+    padding: 48px 24px;
+    background-image:
+      radial-gradient(ellipse at 10% 10%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 90% 90%, rgba(139,69,19,0.03) 0%, transparent 60%);
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .header-rule {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .header-rule::before,
+  .header-rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #1a0f00;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.15);
+  }
+
+  .subtitle {
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--accent-light);
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto 48px;
+  }
+
+  .card {
+    background: #fffdf8;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 20px;
+    position: relative;
+    transition: box-shadow 0.2s, transform 0.2s;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(to bottom, var(--gold), var(--accent-light));
+  }
+
+  .card:hover {
+    box-shadow: 0 6px 24px rgba(139,69,19,0.12);
+    transform: translateY(-2px);
+  }
+
+  .card-category {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent-light);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .card-company {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  .card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .info-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    opacity: 0.5;
+  }
+
+  .info-label {
+    color: #888;
+    font-size: 11px;
+    min-width: 28px;
+    padding-top: 1px;
+  }
+
+  .info-value {
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .info-value a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: #6b5a3e;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-top: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Recycle section */
+  .recycle-section {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .recycle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .recycle-card {
+    background: var(--recycle-bg);
+    border: 1px solid #b8d4c0;
+    border-radius: 2px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .recycle-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--recycle-ink);
+  }
+
+  .recycle-card:hover {
+    box-shadow: 0 6px 24px rgba(45,90,61,0.12);
+    transform: translateY(-2px);
+  }
+
+  .recycle-card .card-category {
+    color: #4a8a5e;
+  }
+
+  .recycle-card .card-company {
+    color: var(--recycle-ink);
+  }
+
+  .recycle-card .info-value a {
+    color: var(--recycle-ink);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 56px;
+    font-size: 11px;
+    color: #b0a090;
+    letter-spacing: 0.2em;
+  }
+
+  .corner-ornament {
+    position: absolute;
+    width: 20px; height: 20px;
+    border-color: var(--rule);
+    border-style: solid;
+    opacity: 0.5;
+  }
+  .card .corner-ornament.tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; }
+
+  @media print {
+    body { padding: 24px; }
+    .card:hover, .recycle-card:hover { transform: none; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-rule"><div class="diamond"></div></div>
+  <div style="font-family:'Noto Serif TC',serif;font-size:clamp(13px,2vw,16px);font-weight:600;letter-spacing:0;color:#5a3e28;margin-bottom:8px;">君麟社區設備</div>
+  <h1>廠商聯絡資訊</h1>
+  <div class="subtitle">Vendor Contact Directory</div>
+  <div class="header-rule" style="margin-top:16px;margin-bottom:0"><div class="diamond"></div></div>
+</header>
+
+<div style="max-width:1100px;margin:0 auto 28px;">
+  <div class="section-title">協作廠商</div>
+</div>
+
+<div class="grid" id="vendors"></div>
+
+<div class="recycle-section">
+  <div class="section-title">清運 ／ 回收服務</div>
+  <div class="recycle-grid" id="recycle"></div>
+</div>
+
+<footer>—&nbsp;&nbsp;廠商資料供社區住戶參考&nbsp;&nbsp;—</footer>
+
+<script>
+const vendors = [
+  { cat: '廚具', company: '寶廚股份有限公司', phone: '(02)2781-7151', ext: '#302', contact: null, note: null },
+  { cat: '冷氣', company: '大金服務中心', phone: '0800-060-580', ext: null, contact: '客服', note: null },
+  { cat: '木門', company: '俊林公司', phone: '(02)2577-7272', ext: null, contact: '林建修', note: null },
+  { cat: '衛浴', company: '楠弘國際有限公司', phone: null, line: 'lafontaipei', contact: null, note: '浴缸、龍頭、面盆、花灑' },
+  { cat: '洗臉台', company: '申貿企業有限公司', phone: '(02)2834-7272', ext: null, contact: '徐達林', mobile: '0934-292-195', note: '石材' },
+  { cat: '明鏡 ／ 天花板', company: '堅禾設計室內裝修有限公司', phone: '(02)2557-7622', ext: null, contact: '蔡清銜', mobile: '0928-855-758', note: null },
+  { cat: '馬桶', company: 'TOTO 服務中心', phone: '0800-890-250', ext: null, contact: '客服', note: null },
+  { cat: '瓦斯爐', company: '林內', phone: '0800-093-789', ext: null, contact: '客服', note: null },
+  { cat: '淨水', company: '諾得淨水', phone: '(02)2598-2855', ext: null, contact: null, note: null },
+  { cat: '玄關門', company: '金亞金屬工業股份有限公司', phone: '(02)2676-5666', ext: '#85', contact: '客服', note: null },
+  { cat: '防水／漏水', company: '恆鍵公司', phone: '(02)2258-0016', ext: null, contact: '馬東賢', mobile: '0935-949-949', note: null },
+  { cat: '油漆', company: '宇傑油漆工程有限公司', phone: '(02)2957-1059', ext: null, contact: '鄭宇翔', mobile: '0926-248-268', note: null },
+  { cat: '淋浴門', company: '筌威淋浴有限公司', phone: '(02)2935-5610', ext: null, contact: '洪家興', mobile: '0952-933-188', note: null },
+  { cat: '鋁窗', company: '台灣 YKK 股份有限公司', phone: '(02)2511-5156', ext: '#7', contact: null, email: 'dao10304@ykk.com.tw', note: null },
+  { cat: '電動曬衣架', company: '統鵬金屬工業有限公司', phone: '02-8688-2889', ext: null, contact: '劉經理', mobile: '0910-088-132', note: null },
+  { cat: '木紋PVC踢腳板', company: '震台木業有限公司', phone: '(02)2792-6242', ext: null, contact: '林祥麟（鄭小姐）', note: null },
+  { cat: '大門門檻', company: '富丞公司', phone: '(02)2952-5259', ext: null, contact: '李信達', mobile: '0923-899-580', note: null },
+];
+
+const recycle = [
+  { cat: '大型家具清運', desc: '床墊、衣櫃等', phones: ['(02)2259-1106'] },
+  { cat: '桌椅回收', desc: '含沙發', phones: ['(02)2952-3218', '(02)2259-1106'] },
+  { cat: '電器回收', desc: '含大型家電', phones: ['(02)8966-8035'] },
+];
+
+function phoneLink(p) {
+  const num = p.replace(/[^\d]/g,'');
+  return `<a href="tel:+886${num.replace(/^0/,'')}">${p}</a>`;
+}
+
+const vGrid = document.getElementById('vendors');
+vendors.forEach(v => {
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  let rows = '';
+
+  if (v.phone) {
+    let display = v.phone;
+    if (v.ext) display += `&nbsp;<span style="color:var(--accent-light);font-size:11px;">分機 ${v.ext}</span>`;
+    rows += `<div class="info-row"><span class="info-label">電話</span><span class="info-value">${phoneLink(v.phone)}${v.ext ? '&nbsp;<span style="color:var(--accent-light);font-size:11px;">分機 '+v.ext+'</span>' : ''}</span></div>`;
+  }
+  if (v.line) {
+    rows += `<div class="info-row"><span class="info-label">LINE ID</span><span class="info-value" style="color:var(--accent);">${v.line}</span></div>`;
+  }
+  if (v.mobile) {
+    rows += `<div class="info-row"><span class="info-label">手機</span><span class="info-value">${phoneLink(v.mobile)}</span></div>`;
+  }
+  if (v.email) {
+    rows += `<div class="info-row"><span class="info-label">信箱</span><span class="info-value"><a href="mailto:${v.email}" style="color:var(--accent);">${v.email}</a></span></div>`;
+  }
+  if (v.contact) {
+    rows += `<div class="info-row"><span class="info-label">聯絡</span><span class="info-value">${v.contact}</span></div>`;
+  }
+
+  card.innerHTML = `
+    <div class="corner-ornament tr"></div>
+    <div class="card-category">${v.cat}</div>
+    <div class="card-company">${v.company || '—'}</div>
+    <div class="card-info">${rows}</div>
+    ${v.note ? `<div class="tag">${v.note}</div>` : ''}
+  `;
+  vGrid.appendChild(card);
+});
+
+const rGrid = document.getElementById('recycle');
+recycle.forEach(r => {
+  const card = document.createElement('div');
+  card.className = 'recycle-card';
+  const phoneRows = r.phones.map(p =>
+    `<div class="info-row"><span class="info-label">電話</span><span class="info-value">${phoneLink(p)}</span></div>`
+  ).join('');
+  card.innerHTML = `
+    <div class="card-category">${r.cat}</div>
+    <div class="card-company">${r.desc}</div>
+    <div class="card-info">${phoneRows}</div>
+  `;
+  rGrid.appendChild(card);
+});
+</script>
+</body>
+</html>
